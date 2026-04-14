@@ -1,0 +1,192 @@
+/* Import Inter fonts */
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Theme CSS Variables ===== */
+:root {
+  --color-bg: #ffffff;
+  --color-bg-secondary: #f5f5f5;
+  --color-bg-tertiary: #eaeaea;
+  --color-text: #1a1a1a;
+  --color-text-secondary: #555555;
+  --color-text-muted: #999999;
+  --color-border: #e0e0e0;
+  --color-border-light: #f0f0f0;
+  --color-accent: #4f7a00;
+  --color-accent-light: #e8f5c8;
+  --color-input-bg: #ffffff;
+  --color-input-border: #d0d0d0;
+  --color-bubble-user-bg: #4f7a00;
+  --color-bubble-user-text: #ffffff;
+  --color-bubble-assistant-bg: #f5f5f5;
+  --color-bubble-assistant-text: #1a1a1a;
+  --color-bubble-assistant-border: #e0e0e0;
+  --color-header-bg: #ffffff;
+  --color-header-border: #e0e0e0;
+  --color-shadow: rgba(0,0,0,0.08);
+  --color-hover: rgba(0,0,0,0.05);
+}
+
+.dark-mode {
+  --color-bg: #0a0a0a;
+  --color-bg-secondary: #1a1a1a;
+  --color-bg-tertiary: #2a2a2a;
+  --color-text: #ffffff;
+  --color-text-secondary: rgba(255,255,255,0.7);
+  --color-text-muted: rgba(255,255,255,0.4);
+  --color-border: #3a3a3a;
+  --color-border-light: rgba(255,255,255,0.1);
+  --color-accent: #bfff00;
+  --color-accent-light: rgba(191,255,0,0.15);
+  --color-input-bg: #1a1a1a;
+  --color-input-border: #3a3a3a;
+  --color-bubble-user-bg: linear-gradient(135deg, #8cb300, #a6d900);
+  --color-bubble-user-text: #0a0a0a;
+  --color-bubble-assistant-bg: #1a1a1a;
+  --color-bubble-assistant-text: #ffffff;
+  --color-bubble-assistant-border: #3a3a3a;
+  --color-header-bg: rgba(10,10,10,0.95);
+  --color-header-border: #2a2a2a;
+  --color-shadow: rgba(0,0,0,0.3);
+  --color-hover: rgba(255,255,255,0.05);
+}
+
+@layer base {
+  :root {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    height: 100dvh;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    height: 100dvh;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    transition: background-color 0.3s, color 0.3s;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #root {
+    width: 100%;
+    height: 100dvh;
+  }
+
+  a {
+    font-weight: 500;
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  a:hover {
+    color: var(--color-accent);
+    opacity: 0.8;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 2px;
+  }
+
+  *:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(79, 122, 0, 0.3);
+  }
+
+  .dark-mode *:focus-visible {
+    box-shadow: 0 0 0 3px rgba(191, 255, 0, 0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer utilities {
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .text-gradient-lime {
+    background: linear-gradient(135deg, #c7ff6b 0%, #7fb33e 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .bg-gradient-dark {
+    background:
+      radial-gradient(ellipse 150% 80% at 50% 0%, rgba(199, 255, 107, 0.30) 0%, transparent 50%),
+      radial-gradient(ellipse at top, #1a1a1a 0%, #0a0a0a 100%);
+  }
+
+  .bg-lime-orb {
+    background: radial-gradient(
+      circle at center,
+      rgba(191, 255, 0, 0.5) 0%,
+      rgba(191, 255, 0, 0.2) 40%,
+      transparent 70%
+    );
+  }
+
+  .bg-cyan-orb {
+    background: radial-gradient(
+      circle at center,
+      rgba(0, 255, 255, 0.3) 0%,
+      rgba(0, 255, 255, 0.15) 40%,
+      transparent 70%
+    );
+  }
+
+  .bg-purple-orb {
+    background: radial-gradient(
+      circle at center,
+      rgba(138, 43, 226, 0.4) 0%,
+      rgba(138, 43, 226, 0.2) 40%,
+      transparent 70%
+    );
+  }
+}

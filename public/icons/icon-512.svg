@@ -1,0 +1,5 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'>
+  <rect width='512' height='512' rx='76.8' fill='#0a0a0a'/>
+  <text x='50%' y='54%' font-family='system-ui,sans-serif' font-weight='700' font-size='204.8' fill='#bfff00' text-anchor='middle' dominant-baseline='middle'>AI</text>
+  <circle cx='256' cy='419.84' r='20.48' fill='#bfff00' opacity='0.6'/>
+</svg>
