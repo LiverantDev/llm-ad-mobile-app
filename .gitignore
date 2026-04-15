@@ -34,3 +34,12 @@ dev-dist/
 
 # Superpowers
 .superpowers/
+.vercel
+
+# Capacitor build artifacts
+android/app/build/
+android/.gradle/
+android/local.properties
+android/capacitor-cordova-android-plugins/build/
+ios/App/Pods/
+ios/App/DerivedData/

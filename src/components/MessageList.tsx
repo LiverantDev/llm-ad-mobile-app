@@ -43,7 +43,7 @@ export default function MessageList({ messages }: MessageListProps) {
           if (showAds && positions.includes('top') && index === firstUserIndex) {
             return [
               bubble,
-              <IframeAd key={`iframe-top-${message.id}`} prompt={latestUserPrompt} channelId={channelId} />,
+              <IframeAd key={`iframe-top-${message.id}`} prompt={latestUserPrompt} channelId={channelId} position="top" />,
             ];
           }
 
@@ -51,7 +51,7 @@ export default function MessageList({ messages }: MessageListProps) {
         })}
 
         {showAds && !isStreaming && positions.includes('bottom') && (
-          <IframeAd prompt={latestUserPrompt} channelId={channelId} />
+          <IframeAd prompt={latestUserPrompt} channelId={channelId} position="bottom" />
         )}
       </div>
 

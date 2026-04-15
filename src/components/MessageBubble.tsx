@@ -186,7 +186,7 @@ export default function MessageBubble({ message, userPrompt }: MessageBubbleProp
                 return (
                   <>
                     <HighlightedText content={top} annotations={message.annotations!} />
-                    <IframeAd prompt={userPrompt ?? ''} channelId={iframeAdConfig.channelId} />
+                    <IframeAd prompt={userPrompt ?? ''} channelId={iframeAdConfig.channelId} position="middle" />
                     {bottom && <HighlightedText content={bottom} annotations={message.annotations!} />}
                   </>
                 );
@@ -203,7 +203,7 @@ export default function MessageBubble({ message, userPrompt }: MessageBubbleProp
               return (
                 <>
                   <ReactMarkdown>{top}</ReactMarkdown>
-                  <IframeAd prompt={userPrompt ?? ''} channelId={iframeAdConfig.channelId} />
+                  <IframeAd prompt={userPrompt ?? ''} channelId={iframeAdConfig.channelId} position="middle" />
                   {bottom && <ReactMarkdown>{bottom}</ReactMarkdown>}
                 </>
               );
